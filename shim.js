@@ -1,5 +1,5 @@
 /* سين جيم — standalone runtime.
-   Replaces the claude.ai artifact runtime (window.claude.use) so the game runs
+   The game's runtime (window.FNRT.use) so the game runs
    on any static host (GitHub Pages):
    - "db":     rooms/<CODE> live docs  -> Firebase Realtime Database
                cats (فئاتي)             -> this device (localStorage)
@@ -109,7 +109,7 @@
   const USER = { canEdit: async () => true };
   const caps = { db: DB, room: ROOM, assets: AS, user: USER };
   self.SJ_ONLINE = !!fdb;
-  self.claude = { use: n => caps[n] || null };
+  self.FNRT = { use: n => caps[n] || null };
 
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(e => console.warn("sw", e));
 })();

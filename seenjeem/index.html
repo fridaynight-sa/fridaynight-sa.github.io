@@ -26,15 +26,15 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="fnauth.js?v=202611171657"></script>
-<script src="firebase-config.js?v=202611171657"></script>
-<script src="fnstats.js?v=202611171657"></script>
-<script src="fncrypto.js?v=202611171657"></script>
-<script src="fnwake.js?v=202611171657"></script>
-<script src="fnfx.js?v=202611171657"></script>
-<script src="fnanim.js?v=202611171657"></script>
-<script src="shim.js?v=202611171657"></script>
-<script src="fnnight.js?v=202611171657"></script>
+<script src="fnauth.js?v=202612060944"></script>
+<script src="firebase-config.js?v=202612060944"></script>
+<script src="fnstats.js?v=202612060944"></script>
+<script src="fncrypto.js?v=202612060944"></script>
+<script src="fnwake.js?v=202612060944"></script>
+<script src="fnfx.js?v=202612060944"></script>
+<script src="fnanim.js?v=202612060944"></script>
+<script src="shim.js?v=202612060944"></script>
+<script src="fnnight.js?v=202612060944"></script>
 <style>
 /* Layout: a bright party-game board — lavender ground, white rounded cards; setup is one long page (name, teams, category cards with photos, settings) and the board is a grid of category columns, each with its cover and six cells */
 :root{
@@ -332,7 +332,7 @@ body.tv .media img.up{max-height:60vh}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<link rel="stylesheet" href="fntheme-sj.css?v=202611171657">
+<link rel="stylesheet" href="fntheme-sj.css?v=202612060944">
 
 <div class="wrap" dir="rtl" lang="ar">
   <nav class="gamesbar" aria-label="الألعاب"><a class="site" href="./" aria-label="الصفحة الرئيسية"><img src="favicon-64.png" alt="" width="22" height="22">Friday Night</a><a href="seenjeem/" class="on" aria-current="page"><img class="gi" src="icons/seenjeem.png" alt="">سين جيم</a><a href="outside/"><img class="gi" src="icons/outside.png" alt="">برا السالفة</a><a href="sedq/"><img class="gi" src="icons/sedq.png" alt="">صدق ولا كذب</a><a href="mf/"><img class="gi" src="icons/mf.png" alt="">مين فينا؟</a><a href="draw/"><img class="gi" src="icons/draw.png" alt="">ارسم وخمّن</a><a href="dafour/"><img class="gi" src="icons/dafour.png" alt="">الدافور</a><a href="jhi/"><img class="gi" src="icons/jhi.png" alt="">جماد حيوان إنسان</a><a href="hroof/"><img class="gi" src="icons/hroof.png" alt="">خلية الحروف</a><a href="mind/"><img class="gi" src="icons/mind.png" alt="">Mind Games</a><a href="tv/"><img class="gi" src="icons/tv.png" alt="">شاشة العرض</a></nav>
@@ -491,15 +491,13 @@ const KEY="seenjeem-series-v8";
 const fresh=()=>({phase:"setup",gameName:"",teams:[{name:TEAM_DEFAULT[0],score:0,dbl:true},{name:TEAM_DEFAULT[1],score:0,dbl:true}],used:{},turn:0,time:60,dblOn:false,cats:[],sel:DEFAULT_SEL.slice(),hist:[],filter:"الكل"});
 let S=fresh(),Q=null,T={left:0,max:0,id:null,run:false},VIEW="play";
 try{const raw=localStorage.getItem(KEY);if(raw){const p=JSON.parse(raw);if(p&&p.teams)S=Object.assign(fresh(),p)}}catch(e){}
-if(window.claude?.hot?.data?.S)S=window.claude.hot.data.S;
-window.claude?.hot?.snapshot?.(()=>({S}));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(S.room)sync()};
 const totalQ=()=>S.cats.reduce((n,c)=>n+c.qs.filter(hasQ).length,0);
 
 /* capabilities */
 let DB=null,AS=null,MY=[],dbState="loading";
 (async()=>{
-  const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
+  const use=n=>window.FNRT?.use?Promise.resolve(window.FNRT.use(n)).catch(()=>null):Promise.resolve(null);
   [DB,AS,ROOM,USER]=await Promise.all([use("db"),use("assets"),use("room"),use("user")]);
   try{EDIT=USER?await USER.canEdit():false}catch(e){EDIT=false}
   $("tabNeed").hidden=!EDIT;$("tabEdit").hidden=!EDIT;
@@ -739,7 +737,7 @@ function renderEditor(){
   const note=$("edNote"),list=$("edList"),form=$("edForm");
   $("newCat").hidden=!(DB&&AS)||!!DRAFT;
   if(dbState==="loading"){note.textContent="جاري التحميل…";list.innerHTML="";form.hidden=true;return}
-  if(dbState==="off"||!DB){note.innerHTML="<b>الفئات الخاصة ما تشتغل هنا.</b> تحتاج تفتح اللعبة من حسابك في Claude وأنت مسجّل دخول.";list.innerHTML="";form.hidden=true;return}
+  if(dbState==="off"||!DB){note.innerHTML="<b>الفئات الخاصة ما تشتغل الحين.</b> تأكد من النت وحدّث الصفحة.";list.innerHTML="";form.hidden=true;return}
   if(!AS)note.innerHTML="<b>تقدر تلعب بالفئات الخاصة،</b> بس إضافتها وتعديلها لصاحب اللعبة فقط.";
   else note.innerHTML="سوّ فئة لأي شي تحبه، مثلاً مسلسل معيّن: ارفع لكل سؤال <b>صورة شخصية أو لقطة أو مقطع فيديو قصير</b>، وتقدر ترفع صورة ثانية تطلع مع الإجابة. الصيغ: PNG أو JPG أو GIF أو WEBP، وفيديو MP4 أو WEBM، وحد الملف 20 ميقا.";
   if(DRAFT){list.innerHTML="";form.hidden=false;renderForm();return}
@@ -1208,7 +1206,7 @@ $("edForm").onclick=e=>{
 };
 (()=>{const h=(location.hash||"").replace("#","").toUpperCase();if(okCode(h)){R.code=h;VIEW="join"}})();
 const start=()=>render();
-window.claude?.hot?.ready?window.claude.hot.ready(start):start();
+start();
 </script>
 
 <script>try{document.querySelector(".gamesbar .on").scrollIntoView({inline:"center",block:"nearest"})}catch(e){}</script>
