@@ -191,3 +191,11 @@
   the games on a copy of the site with a fake Firebase (`tests/server.js`, which also checks writes against `database.rules.json`).
 - Every test green → the commit is pushed to `main` and the site is published. One red → nothing is published.
 - Run them on a computer: `cd tests && npm i playwright && npx playwright install chromium && node run.js` (or `node run.js df jtest` for a few).
+
+## بعد شراء الدومين (مؤجلة)
+1. نقل الاستضافة (Cloudflare Pages أو Firebase Hosting) وربط الدومين، وتحويل الرابط القديم للجديد.
+2. إضافة الدومين في Firebase ← Authentication ← Authorized domains، وفي Google Cloud (عميل OAuth: JavaScript origins + redirect).
+3. المستودع يصير خاص، وتصغير/تشفير الكود وقت النشر.
+4. قفل مفتاح Firebase على الدومين (Google Cloud ← Credentials ← Browser key ← Websites).
+5. App Check: مفتاح reCAPTCHA v3 للدومين، الـ Site key في `firebase-config.js` (`FN_APPCHECK_KEY`)، والـ Secret في Firebase ← App Check. Enforce بعد ما تبان الطلبات Verified.
+6. بعدها: AdSense، والاشتراك مع ميسر (يحتاج Blaze)، وحماية الأسئلة في قاعدة البيانات (Blaze).
