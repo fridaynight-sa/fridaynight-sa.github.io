@@ -1,6 +1,6 @@
 /* Keeps the page and bundle.enc on the phone, so the map opens with no internet. The tile packs are
    saved by the map itself, in their own cache. V changes with every build and replaces the old copy. */
-const V = "044fa2fd";
+const V = "f06f9a7f";
 const SHELL = "leonida-shell-" + V;
 const FILES = ["./", "lock.js", "bundle.enc"];
 self.addEventListener("install", e => e.waitUntil(
