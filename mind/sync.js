@@ -162,7 +162,7 @@
       if (!m && !Object.keys(games).length) setTimeout(() => location.reload(), 900);   // the section page: show the restored numbers
     }
     else if (a === "google") google();
-    else if (a === "out") { if (auth) { await auth.signOut().catch(() => {}); msg = ""; paint(); } }
+    else if (a === "out") { if (self.FNMap) FNMap.forget(); if (auth) { await auth.signOut().catch(() => {}); msg = ""; paint(); } }
   });
 
   function register(f, g) { games[f] = g; }

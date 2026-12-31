@@ -113,7 +113,8 @@ textarea:focus{outline:none;background:#fff;border-color:var(--purple)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="../firebase-config.js?v=202612061026"></script>
+<script src="../firebase-config.js?v=202612311348"></script>
+<script src="../fnmap.js?v=202612311348"></script>
 <script>
 (function () {
   "use strict";
@@ -466,7 +467,7 @@ textarea:focus{outline:none;background:#fff;border-color:var(--purple)}
       try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
       catch (err) { if (!/popup-closed|cancelled-popup/.test((err && err.code) || "")) signInView("ما ضبط الدخول بـ Google. جرّب مرة ثانية، أو افتح الرابط في Safari أو Chrome نفسه."); }
     }
-    else if (a === "out") { if (auth) await auth.signOut().catch(() => {}); }
+    else if (a === "out") { if (self.FNMap) FNMap.forget(); if (auth) await auth.signOut().catch(() => {}); }
     else if (a === "re") open();
     else if (a === "rules") applyRules(b);
     else if (a === "copy") {

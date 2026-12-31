@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Friday Night</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0a12">
+<style>
+html,body{height:100%;margin:0;background:#0b0a12;color:#f3efec;font:17px/1.6 -apple-system,"SF Arabic",system-ui,sans-serif}
+#lock{height:100%;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;box-sizing:border-box;text-align:center}
+#lock p{margin:0}#lock a{color:#ff8fbf;padding:10px}#lock form{display:grid;gap:10px;width:min(320px,84vw)}[hidden]{display:none!important}
+#lock input,#lock button{font:inherit;min-height:50px;border-radius:10px;box-sizing:border-box;width:100%}
+#lock input{background:#15131d;color:inherit;border:1px solid #ffffff33;padding:0 14px;text-align:center;direction:ltr}
+#lock button{border:0;background:#f3efec;color:#0b0a12;font-weight:700}
+</style>
+</head>
+<body>
+<main id="lock"><p id="msg" role="status">لحظة…</p>
+<form id="f" hidden><input id="pw" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="الرمز" aria-label="الرمز" required><button>احفظه في حسابي</button></form>
+<a id="home" href="../" hidden>الصفحة الرئيسية</a></main>
+<script src="lock.js"></script>
+</body>
+</html>

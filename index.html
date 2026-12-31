@@ -258,13 +258,14 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margi
   <footer>Friday Night 🎉 ليالي الجمعة أحلى مع الشلة<br><small>© <span id="cy">2026</span> Friday Night · جميع الحقوق محفوظة</small></footer>
   <script>try{document.getElementById("cy").textContent=new Date().getFullYear()}catch(e){}</script>
 </div>
-<script src="fnfx.js?v=202612061026"></script>
-<script src="fninstall.js?v=202612061026"></script>
+<script src="fnfx.js?v=202612311348"></script>
+<script src="fninstall.js?v=202612311348"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check-compat.js"></script>
-<script src="firebase-config.js?v=202612061026"></script>
-<script src="fnstats.js?v=202612061026"></script>
+<script src="firebase-config.js?v=202612311348"></script>
+<script src="fnstats.js?v=202612311348"></script>
+<script src="fnmap.js?v=202612311348"></script>
 <script>
 /* quick join: a code goes to the game that owns it.
    4 letters → the game of the night with that code, or whichever game has a room with it (newest wins).
@@ -341,8 +342,10 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margi
       const av = prof.k ? await fetch(DB + "/av/" + prof.k + ".json").then(r => r.ok ? r.json() : null).catch(() => null) : null;
       keep(u, prof, av && av.i); if (user === u) paint(ls.get("fn-gname"));
       // only the owner's account may read the visitor count: if it can, this phone is the owner's
-      const r = await call("stats/month/" + new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 7)).then(() => true, () => false);
-      if (r) { localStorage.setItem("fn-owner", "1"); localStorage.setItem("words-owner", "1"); }
+      let denied = false;
+      const r = await call("stats/month/" + new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 7)).then(() => true, e => { denied = e === 401 || e === 403; return false; });
+      if (r) { localStorage.setItem("fn-owner", "1"); localStorage.setItem("words-owner", "1"); if (self.FNMap && user === u) FNMap.allow(); }
+      else if (denied && self.FNMap) FNMap.forget();   // another account: «خريطتي» is not for it
     } catch (e) {}
   }
   function start() {
@@ -452,7 +455,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;font-weight:700;margi
       try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
       catch (err) { if (!/popup-closed|cancelled-popup/.test((err && err.code) || "")) say("ما ضبط الدخول. افتح الموقع في Safari أو Chrome نفسه وجرّب مرة ثانية."); }
     } else if (b.dataset.g === "me") { if (user) sheet(); else say("لحظة، جرّب بعد ثواني."); }
-    else await auth.signOut().catch(() => {});
+    else { if (self.FNMap) FNMap.forget(); await auth.signOut().catch(() => {}); }
   });
 })();
 /* a message from the owner to everyone: shown above «عندك رمز غرفة» until it ends */

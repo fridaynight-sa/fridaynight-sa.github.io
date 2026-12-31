@@ -1,0 +1,8 @@
+# leonida/
+
+«خريطتي»: صفحة خاصة لصاحب الموقع. تسجّل دخول مرة وحدة من الصفحة الرئيسية، وبعدها تفتح بدون نت وبدون تسجيل.
+
+- `bundle.enc`: the page, encrypted. `lock.js` opens it (how, is written there). `sw.js` keeps it on the phone.
+- `../fnmap.js`: the card on the home page and in Mind Games.
+- `tiles-N.bin`: map images, joined and re-encoded as WebP. "GTA VI Map Tiles" by gtadb.org and contributors,
+  https://map.gtadb.org, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
