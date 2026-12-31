@@ -39,7 +39,10 @@ firebase.auth=()=>({onAuthStateChanged(f){cb.push(f);setTimeout(()=>f(u()),0);re
   await pg.click('#mymap'); await pg.waitForSelector('#f:not([hidden])');
   await pg.fill('#pw', 'wrong'); await pg.click('#f button'); await pg.waitForFunction(() => /غلط/.test(document.getElementById('msg').textContent)); ok(slot === null, 'a wrong code is refused and not saved');
   await pg.fill('#pw', ' ' + CODE.toUpperCase() + ' '); await pg.click('#f button'); await pg.waitForSelector('canvas#map'); ok(slot === CODE, 'the right code opens it and is saved in the account');
-  if (REAL) { await pg.waitForFunction(() => typeof offline !== 'undefined' && offline, null, { timeout: 60000 }); ok(true, 'saved for no internet'); }
+  if (REAL) { await pg.waitForFunction(() => typeof offline !== 'undefined' && offline, null, { timeout: 60000 }); ok(true, 'saved for no internet');
+    const saved = () => pg.evaluate(async () => (await (await caches.open(PHCACHE)).keys()).length === PH.sizes.length); let full = false;
+    for (let i = 0; i < 120 && !(full = await saved()); i++) await H.wait(500);
+    ok(full, 'the pictures are saved too'); }
   const before = libs; await pg.goto(H.BASE + 'leonida/'); await pg.waitForSelector('canvas#map'); ok(libs === before, 'opens again without asking the account');
   await pg.goto(H.BASE + 'mind/'); ok(await card() === 1, 'the card is in Mind Games too');
   if (process.env.OUT) { await pg.locator('#mymap').scrollIntoViewIfNeeded(); await pg.screenshot({ path: process.env.OUT + '/mind.png' }); }
@@ -49,7 +52,11 @@ firebase.auth=()=>({onAuthStateChanged(f){cb.push(f);setTimeout(()=>f(u()),0);re
     await pg.goto(H.BASE).catch(() => {}); await H.wait(1500); ok(/mind/.test(pg.url()) && await card() === 1, 'no internet: the site opens with the card ' + pg.url());
     await pg.click('#mymap'); await pg.waitForFunction(() => typeof offline !== 'undefined' && offline && packs.length === BUNDLE.sizes.length); await H.wait(1200);
     ok(await pg.evaluate(() => places.length > 11000 && icons.naturalWidth > 0), 'no internet: the map opens whole');
-    await pg.evaluate(() => go(1500, 800, 1.2)); await H.wait(1200); if (process.env.OUT) await pg.screenshot({ path: process.env.OUT + '/off.png' });
+    const bad = await pg.evaluate(async () => { let bad = 0; for (let n = 0; n < PH.pics.length; n += 97) await picture(n).then(b => createImageBitmap(new Blob([b]))).catch(() => bad++); return bad; });
+    ok(bad === 0, 'no internet: pictures from every pack open');
+    await pg.evaluate(() => { const p = places.find(p => p.name === 'Safe - Casa Guardia'); go(p.x, p.y, 1); openPlace(p); }); await pg.waitForSelector('.shots .on'); ok(/1965/.test(await pg.innerText('.code')), 'no internet: a place shows its picture and code');
+    if (process.env.OUT) await pg.screenshot({ path: process.env.OUT + '/place.png' });
+    await pg.evaluate(() => { closeSheet(); go(1500, 800, 1.2); }); await H.wait(1200); if (process.env.OUT) await pg.screenshot({ path: process.env.OUT + '/off.png' });
   } else {
     // signed in again on a new phone: the code comes from the account
     await pg.evaluate(() => FNMap.forget()); await H.wait(300); await pg.goto(H.BASE + 'leonida/'); await pg.waitForSelector('canvas#map'); ok(true, 'a new phone: the account is enough');
